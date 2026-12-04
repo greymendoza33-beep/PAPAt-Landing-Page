@@ -38,23 +38,32 @@ export function loadLocalEnv(envPath = path.resolve(process.cwd(), '.env')) {
   }
 }
 
+function readEnv(key, fallback = '') {
+  const netlifyVal =
+    typeof globalThis !== 'undefined' && globalThis.Netlify?.env?.get
+      ? globalThis.Netlify.env.get(key)
+      : undefined;
+  const val = netlifyVal !== undefined ? netlifyVal : process.env[key];
+  return (val !== undefined ? String(val) : fallback).trim();
+}
+
 export function getConfig() {
   return {
-    port: Number.parseInt(process.env.PORT || '3000', 10),
-    host: process.env.HOST || '0.0.0.0',
-    nodeEnv: process.env.NODE_ENV || 'development',
-    composioApiKey: (process.env.COMPOSIO_API_KEY || '').trim(),
-    composioConnectedAccountId: (
-      process.env.COMPOSIO_CONNECTED_ACCOUNT_ID || 'googlesheets_panner-missel'
-    ).trim(),
-    composioApiBaseUrl: (
-      process.env.COMPOSIO_API_BASE_URL || 'https://backend.composio.dev/api/v3'
-    )
-      .trim()
-      .replace(/\/+$/, ''),
-    spreadsheetId: (process.env.GOOGLE_SPREADSHEET_ID || '').trim(),
-    sheetTabName: (process.env.GOOGLE_SHEET_TAB_NAME || 'PAPAt_LEADS_2026').trim(),
-    allowedOrigin: (process.env.ALLOWED_ORIGIN || '').trim(),
-    timezone: (process.env.APP_TIMEZONE || 'America/Bogota').trim(),
+    port: Number.parseInt(readEnv('PORT', '3000'), 10),
+    host: readEnv('HOST', '0.0.0.0'),
+    nodeEnv: readEnv('NODE_ENV', 'development'),
+    composioApiKey: readEnv('COMPOSIO_API_KEY'),
+    composioConnectedAccountId: readEnv(
+      'COMPOSIO_CONNECTED_ACCOUNT_ID',
+      'googlesheets_panner-missel'
+    ),
+    composioApiBaseUrl: readEnv(
+      'COMPOSIO_API_BASE_URL',
+      'https://backend.composio.dev/api/v3'
+    ).replace(/\/+$/, ''),
+    spreadsheetId: readEnv('GOOGLE_SPREADSHEET_ID'),
+    sheetTabName: readEnv('GOOGLE_SHEET_TAB_NAME', 'PAPAt_LEADS_2026'),
+    allowedOrigin: readEnv('ALLOWED_ORIGIN'),
+    timezone: readEnv('APP_TIMEZONE', 'America/Bogota'),
   };
 }
