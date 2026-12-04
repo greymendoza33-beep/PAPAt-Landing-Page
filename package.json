@@ -1,0 +1,25 @@
+{
+  "name": "papat-asys-poly-landing",
+  "version": "1.0.0",
+  "description": "Landing page oficial y sistema de captación de leads del programa PAPAt - Politécnico ASYS Poly con integración Composio + Google Sheets",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "test:sheets": "node scripts/test-sheets-write.js"
+  },
+  "keywords": [
+    "asys-poly",
+    "papat",
+    "landing-page",
+    "composio",
+    "google-sheets"
+  ],
+  "author": "Politécnico ASYS Poly",
+  "license": "UNLICENSED"
+}
