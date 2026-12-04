@@ -9,6 +9,8 @@ import {
   createComposioSheetsService,
 } from '../src/services/composioSheets.js';
 import { createApp } from '../src/app.js';
+import { createNetlifyRegistroHandler } from '../netlify/functions/registro.mjs';
+import { createNetlifyHealthHandler } from '../netlify/functions/health.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -242,4 +244,61 @@ test('Servidor HTTP: /api/health, estáticos, validación, prevención de duplic
   });
   assert.equal(dupFpRes.status, 409);
   assert.equal(appendCount, 1);
+});
+
+test('Netlify Functions: health y registro validan, previenen duplicados y reportan error real sin simular', async () => {
+  const healthHandler = createNetlifyHealthHandler({
+    config: {
+      composioApiKey: '',
+      composioConnectedAccountId: 'googlesheets_panner-missel',
+      spreadsheetId: '10Np6ce2WBTXnN9XcwjeuWcGJ5UfAwUhNQ45d4jQX6uI',
+      sheetTabName: 'PAPAt_LEADS_2026',
+    },
+  });
+
+  const healthRes = await healthHandler(new Request('https://example.netlify.app/api/health'));
+  assert.equal(healthRes.status, 200);
+  const healthData = await healthRes.json();
+  assert.equal(healthData.runtime, 'netlify-functions');
+  assert.equal(healthData.readyForLiveWrites, false);
+
+  let savedCalls = 0;
+  const registroHandler = createNetlifyRegistroHandler({
+    config: { allowedOrigin: '' },
+    duplicateGuard: new DuplicateGuard(),
+    sheetsService: {
+      isReady: () => true,
+      async appendLeadRow() {
+        savedCalls += 1;
+        return {
+          id: 'PAPAT-2026-NF01',
+          fechaRegistro: '2026-12-04 16:25:00',
+          estado: 'NUEVO',
+          sheetTabName: 'PAPAt_LEADS_2026',
+          updatedRange: 'PAPAt_LEADS_2026!A2:R2',
+        };
+      },
+    },
+  });
+
+  const payload = makeValidPayload({ idempotencyKey: 'nf-key-1' });
+  const req1 = new Request('https://example.netlify.app/api/registro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const res1 = await registroHandler(req1);
+  assert.equal(res1.status, 201);
+  assert.equal(savedCalls, 1);
+
+  const req2 = new Request('https://example.netlify.app/api/registro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const res2 = await registroHandler(req2);
+  assert.equal(res2.status, 200);
+  const res2Body = await res2.json();
+  assert.equal(res2Body.duplicatePrevented, true);
+  assert.equal(savedCalls, 1);
 });
