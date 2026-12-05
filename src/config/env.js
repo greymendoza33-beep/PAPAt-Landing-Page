@@ -53,10 +53,7 @@ export function getConfig() {
     host: readEnv('HOST', '0.0.0.0'),
     nodeEnv: readEnv('NODE_ENV', 'development'),
     composioApiKey: readEnv('COMPOSIO_API_KEY'),
-    composioConnectedAccountId: readEnv(
-      'COMPOSIO_CONNECTED_ACCOUNT_ID',
-      'googlesheets_panner-missel'
-    ),
+    composioConnectedAccountId: readEnv('COMPOSIO_CONNECTED_ACCOUNT_ID'),
     composioApiBaseUrl: readEnv(
       'COMPOSIO_API_BASE_URL',
       'https://backend.composio.dev/api/v3'
