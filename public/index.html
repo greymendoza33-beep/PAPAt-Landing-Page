@@ -11,10 +11,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/assets/logo-asys-poly.svg" />
+    <link rel="stylesheet" href="/vendor/microinteractions.css" />
+    <link rel="stylesheet" href="/vendor/cinematic-effects.css" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -34,6 +36,7 @@
 
     <!-- Header / Navigation -->
     <header class="site-header" id="inicio">
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
       <div class="container header-inner">
         <a href="#inicio" class="brand" aria-label="Inicio Politécnico ASYS Poly - Programa PAPAt">
           <div class="brand-logo-wrap">
@@ -41,8 +44,8 @@
               src="/assets/logo-asys-poly.svg"
               alt="Logo oficial Politécnico ASYS Poly"
               class="brand-logo"
-              width="50"
-              height="50"
+              width="48"
+              height="48"
             />
           </div>
           <div class="brand-text">
@@ -65,49 +68,47 @@
         </button>
 
         <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
-          <a href="#que-es-papat">¿Qué es PAPAt?</a>
-          <a href="#dirigido-a">¿Para quién es?</a>
+          <a href="#que-es-papat">Programa</a>
+          <a href="#como-funciona">Ruta</a>
           <a href="#ia-digital">IA y Digital</a>
-          <a href="#precios">Precios</a>
-          <a href="#faq">Preguntas</a>
+          <a href="#precios">Inversión</a>
+          <a href="#faq">Dudas</a>
           <a
             href="https://wa.me/573332774949?text=Hola%2C%20estoy%20interesado%2Fa%20en%20el%20programa%20PAPAt%20del%20Polit%C3%A9cnico%20ASYS%20Poly.%20Quiero%20conocer%20los%20requisitos%2C%20la%20financiaci%C3%B3n%20y%20el%20proceso%20de%20inscripci%C3%B3n."
             class="nav-wa"
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp
+            Hablar por WhatsApp
           </a>
-          <a href="#registro" class="btn btn-gold btn-sm">Inscribirme</a>
+          <a href="#registro" class="btn btn-gold btn-sm">Solicitar inscripción</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <!-- 1. HERO PRINCIPAL -->
-      <section class="hero">
-        <div class="hero-backdrop" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <div class="hero-kicker">
-              <span class="dot-live"></span>
-              PROGRAMA OFICIAL · POLITÉCNICO ASYS POLY
+      <!-- 1. HERO PRINCIPAL (ESCENARIO PARTIDO 50/50) -->
+      <section class="hero-split" aria-label="Presentación principal programa PAPAt">
+        <div class="container hero-split-grid">
+          <div class="hero-stage-copy">
+            <div class="hero-kicker mi-reveal">
+              <span class="dot-live" aria-hidden="true"></span>
+              PROGRAMA OFICIAL PAPAt · POLITÉCNICO ASYS POLY
             </div>
-            <h1>
-              Convierte tu formación técnica en
-              <span class="text-gold">proyección laboral real</span> y habilidades digitales con
-              <span class="text-papat">PAPAt</span>
+
+            <h1 class="mi-h mi-reveal">
+              Tu base técnica merece <em>proyección real</em> en empresa y economía digital
             </h1>
-            <p class="hero-lead">
-              Un programa exclusivo para bachilleres con media técnica, egresados técnicos del
-              SENA, estudiantes de otras instituciones técnicas y participantes de cursos de ASYS
-              Poly. Profundiza tu carrera técnica, domina inteligencia artificial y negocios
-              digitales, y prepárate para vincularte con empresas del oriente colombiano.
+
+            <p class="hero-lead mi-reveal">
+              Exclusivo para bachilleres con media técnica, egresados del SENA, estudiantes de
+              instituciones técnicas y participantes de cursos ASYS Poly. Profundiza tu carrera,
+              domina IA aplicada y prepárate para vincularte en el oriente colombiano.
             </p>
 
-            <div class="hero-actions">
-              <a href="#registro" class="btn btn-gold btn-lg">
-                Quiero inscribirme en PAPAt
+            <div class="hero-actions mi-reveal">
+              <a href="#registro" class="btn btn-gold btn-lg cta-magnet">
+                Solicitar inscripción
                 <span aria-hidden="true">→</span>
               </a>
               <a
@@ -116,155 +117,160 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Asesoría por WhatsApp
+                Hablar por WhatsApp
               </a>
             </div>
 
-            <div class="hero-trust">
-              <span><strong>✓</strong> Cuota inicial desde $500.000 COP</span>
-              <span><strong>✓</strong> Conexión Global Internacional</span>
-              <span><strong>✓</strong> Acompañamiento a vinculación empresarial</span>
+            <div class="hero-split-metrics mi-reveal">
+              <div class="hero-stat">
+                <strong>$500.000 COP</strong>
+                <span>Cuota inicial destacada</span>
+              </div>
+              <div class="hero-stat">
+                <strong>3 a 6 meses</strong>
+                <span>Acompañamiento estimado a vinculación</span>
+              </div>
+              <div class="hero-stat">
+                <strong>$1.500.000 COP*</strong>
+                <span>Ingreso promedio proyectado/mes</span>
+              </div>
             </div>
+
+            <p class="hero-disclaimer">
+              *Proyección durante experiencia de aprendizaje sujeta a empresa, modalidad contractual
+              y requisitos aplicables. No garantizamos empleos ni ingresos automáticos.
+            </p>
           </div>
 
-          <aside class="hero-card" aria-label="Resumen de oportunidad PAPAt">
-            <div class="hero-card-badge">OPORTUNIDAD PAPAt 2026</div>
-            <div class="hero-card-price-box">
-              <span class="label">Inicia tu proceso con cuota inicial de</span>
-              <div class="big-price">$500.000 <span>COP</span></div>
-              <p class="sub-price">
-                Saldo de $3.300.000 COP financiado según condiciones del programa al vincularte
-                laboralmente · O pago de contado por $3.500.000 COP.
+          <div class="hero-stage-visual mi-reveal">
+            <div class="hero-photo-frame">
+              <img
+                src="/assets/hero-papat.jpg"
+                alt="Estudiantes técnicos del Politécnico ASYS Poly trabajando en proyectos digitales"
+                class="hero-photo"
+                width="1200"
+                height="900"
+              />
+              <div class="hero-photo-scrim" aria-hidden="true"></div>
+            </div>
+
+            <aside class="hero-float-card" aria-label="Resumen rápido de inversión PAPAt">
+              <div class="float-card-top">
+                <span class="float-tag">MODALIDAD FINANCIADA</span>
+                <span class="float-total">Total $3.800.000 COP</span>
+              </div>
+              <div class="float-amount">$500.000 <span>COP inicial</span></div>
+              <p>
+                Saldo de <strong>$3.300.000 COP</strong> financiado según condiciones del programa al
+                vincularte laboralmente · Contado: <strong>$3.500.000 COP</strong>.
               </p>
-            </div>
-
-            <div class="hero-metrics">
-              <div class="metric-item">
-                <span class="metric-value">3 a 6 meses</span>
-                <span class="metric-label"
-                  >Periodo estimado de acompañamiento para vinculación en empresas del oriente
-                  colombiano</span
-                >
-              </div>
-              <div class="metric-item">
-                <span class="metric-value">$1.500.000 COP*</span>
-                <span class="metric-label"
-                  >Ingreso promedio proyectado mensual durante la experiencia de aprendizaje</span
-                >
-              </div>
-            </div>
-
-            <p class="hero-card-footnote">
-              *Proyección sujeta a la empresa, modalidad contractual y requisitos aplicables. El
-              programa no garantiza empleos ni ingresos automáticos.
-            </p>
-            <a href="#precios" class="hero-card-link">Ver modalidades y financiación completa →</a>
-          </aside>
+              <a href="#precios" class="float-link">Comparar opciones de inversión →</a>
+            </aside>
+          </div>
         </div>
       </section>
 
       <!-- 2. ¿QUÉ ES PAPAt? -->
       <section class="section section-light" id="que-es-papat">
         <div class="container">
-          <div class="split-intro">
-            <div>
-              <span class="section-tag">PROGRAMA PAPAt · ASYS POLY</span>
-              <h2 class="section-title">¿Qué es PAPAt?</h2>
+          <div class="split-contrast-grid">
+            <div class="mi-reveal">
+              <span class="mi-rule">Programa PAPAt · ASYS Poly</span>
+              <h2 class="section-title mi-h">
+                De una formación inicial a un perfil técnico <em>competitivo</em>
+              </h2>
               <p class="section-subtitle">
-                Es la ruta estratégica del <strong>Politécnico ASYS Poly</strong> diseñada para que
-                jóvenes con base técnica no se detengan en el diploma inicial, sino que evolucionen
-                hacia una <strong>carrera técnica de profundización</strong> conectada con la
-                realidad empresarial y la economía digital.
+                PAPAt es la ruta estratégica del <strong>Politécnico ASYS Poly</strong> diseñada para
+                que jóvenes con base técnica evolucionen hacia una
+                <strong>carrera técnica de profundización</strong> conectada con empresas del
+                oriente colombiano y negocios digitales.
               </p>
             </div>
-            <div class="quote-card">
-              <div class="quote-mark">“Poly te ayuda a triunfar”</div>
-              <p>
-                Integramos formación técnica avanzada, microcredenciales digitales, inteligencia
-                artificial aplicada, preparación para contrato de aprendizaje y proyección global en
-                un solo programa pensado para estudiantes y familias que buscan resultados reales.
-              </p>
+
+            <div class="contrast-cards mi-reveal">
+              <article class="contrast-card before">
+                <span class="contrast-label">PUNTO DE PARTIDA</span>
+                <h3>Base técnica sin diferenciación</h3>
+                <p>
+                  Tener media técnica o un certificado inicial muchas veces no basta frente a lo que
+                  exigen hoy las empresas y el mercado digital.
+                </p>
+              </article>
+              <article class="contrast-card after">
+                <span class="contrast-label gold">CON PROGRAMA PAPAt</span>
+                <h3>Profundización + IA + Ruta Empresarial</h3>
+                <p>
+                  Sumas carrera técnica de profundización, microcredenciales, Conexión Global
+                  Internacional y acompañamiento real hacia contrato de aprendizaje o vinculación.
+                </p>
+              </article>
             </div>
           </div>
 
-          <div class="pillars-strip">
-            <article class="pillar-chip">
-              <span class="pillar-num">01</span>
-              <div>
-                <h3>Profundización Técnica</h3>
-                <p>Eleva tu perfil con una carrera técnica de profundización y microcredenciales.</p>
-              </div>
-            </article>
-            <article class="pillar-chip">
-              <span class="pillar-num">02</span>
-              <div>
-                <h3>Ruta Empresarial</h3>
-                <p>
-                  Acompañamiento para oportunidades de vinculación y contrato de aprendizaje según
-                  requisitos.
-                </p>
-              </div>
-            </article>
-            <article class="pillar-chip">
-              <span class="pillar-num">03</span>
-              <div>
-                <h3>IA y Economía Digital</h3>
-                <p>
-                  Inteligencia artificial aplicada, ecommerce, dropshipping, redes sociales y
-                  emprendimiento.
-                </p>
-              </div>
-            </article>
-            <article class="pillar-chip">
-              <span class="pillar-num">04</span>
-              <div>
-                <h3>Conexión Global</h3>
-                <p>Visión internacional a través del Programa de Conexión Global Internacional.</p>
-              </div>
-            </article>
+          <div class="papat-reveal-block mi-reveal">
+            <div
+              class="cse-reveal"
+              role="img"
+              aria-label="Comparativa interactiva: antes con base técnica inicial y después con el ecosistema digital PAPAt"
+            >
+              <div
+                class="cse-layer"
+                style="background-image: url('/assets/papat-antes.jpg')"
+              ></div>
+              <div
+                class="cse-layer cse-after"
+                style="background-image: url('/assets/papat-despues.jpg')"
+              ></div>
+              <div class="cse-ring" aria-hidden="true"></div>
+              <span class="cse-tag cse-tag-l">Antes · Base técnica inicial</span>
+              <span class="cse-tag cse-tag-r">Después · Perfil PAPAt + IA</span>
+              <span class="cse-hint">
+                <span class="m">Mueve el cursor para descubrir la transformación PAPAt</span>
+                <span class="t">Toca y desliza para ver el cambio con PAPAt</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- 3. ¿A QUIÉN ESTÁ DIRIGIDO? -->
-      <section class="section section-muted" id="dirigido-a">
+      <section class="section section-stone" id="dirigido-a">
         <div class="container">
-          <div class="section-head center">
-            <span class="section-tag">PERFIL DE INGRESO EXCLUSIVO</span>
-            <h2 class="section-title">¿A quién está dirigido PAPAt?</h2>
+          <div class="section-head mi-reveal">
+            <h2 class="section-title mi-h">¿A quién está dirigido PAPAt?</h2>
             <p class="section-subtitle">
-              PAPAt fue creado específicamente para quienes ya dieron su primer paso técnico o
-              formativo y quieren acelerar su ingreso al mercado laboral o emprender en digital.
+              Un programa exclusivo para quienes ya iniciaron su camino técnico o formativo y quieren
+              acelerar su proyección laboral o digital.
             </p>
           </div>
 
-          <div class="cards-4">
-            <article class="audience-card">
-              <div class="icon-badge red">01</div>
+          <div class="audience-mosaic">
+            <article class="audience-tile mi-spot mi-reveal">
+              <span class="tile-index">01</span>
               <h3>Bachilleres con media técnica</h3>
               <p>
                 Jóvenes recién graduados que culminaron su media técnica en el colegio y buscan
-                profundizar para acceder a mejores oportunidades laborales.
+                profundizar para acceder a mejores oportunidades.
               </p>
             </article>
-            <article class="audience-card">
-              <div class="icon-badge gold">02</div>
+            <article class="audience-tile mi-spot mi-reveal">
+              <span class="tile-index">02</span>
               <h3>Egresados técnicos del SENA</h3>
               <p>
-                Técnicos titulados o certificados que desean actualizarse con herramientas de IA,
+                Técnicos certificados que desean actualizarse con herramientas de IA aplicada,
                 competencias digitales y preparación empresarial.
               </p>
             </article>
-            <article class="audience-card">
-              <div class="icon-badge dark">03</div>
+            <article class="audience-tile mi-spot mi-reveal">
+              <span class="tile-index">03</span>
               <h3>Estudiantes de otras instituciones técnicas</h3>
               <p>
                 Personas con formación técnica en otros institutos que buscan profundización,
                 microcredenciales y acompañamiento hacia empresas.
               </p>
             </article>
-            <article class="audience-card">
-              <div class="icon-badge red">04</div>
+            <article class="audience-tile mi-spot mi-reveal">
+              <span class="tile-index">04</span>
               <h3>Participantes de cursos de ASYS Poly</h3>
               <p>
                 Estudiantes activos o egresados de cursos de ASYS Poly listos para dar el salto a
@@ -273,53 +279,53 @@
             </article>
           </div>
 
-          <div class="section-cta-center">
-            <a href="#registro" class="btn btn-red">
-              Confirmar si mi perfil aplica al programa →
-            </a>
+          <div class="section-cta-left mi-reveal">
+            <a href="#registro" class="btn btn-red">Solicitar inscripción →</a>
           </div>
         </div>
       </section>
 
-      <!-- 4. ¿CÓMO FUNCIONA EL PROGRAMA? -->
-      <section class="section section-dark" id="como-funciona">
-        <div class="container">
-          <div class="section-head center">
-            <span class="section-tag gold-tag">METODOLOGÍA PASO A PASO</span>
-            <h2 class="section-title white">¿Cómo funciona el programa?</h2>
-            <p class="section-subtitle light">
-              Una ruta estructurada que acompaña al estudiante y brinda tranquilidad a los padres de
-              familia en cada etapa del proceso.
+      <!-- 4. ¿CÓMO FUNCIONA EL PROGRAMA? (RAIL HORIZONTAL EN DESKTOP / APILADO EN MÓVIL) -->
+      <section class="section-rail-wrap mi-rail-host" id="como-funciona">
+        <div class="mi-rail-sticky rail-stage">
+          <div class="container rail-header">
+            <div>
+              <span class="mi-rule light">Metodología paso a paso</span>
+              <h2 class="section-title white mi-h">¿Cómo funciona el programa?</h2>
+            </div>
+            <p class="rail-sub">
+              Una ruta estructurada para estudiantes y clara para padres de familia, desde la
+              inscripción hasta el acompañamiento empresarial.
             </p>
           </div>
 
-          <div class="steps-grid">
-            <article class="step-card">
-              <span class="step-number">PASO 1</span>
+          <div class="mi-rail papat-rail">
+            <article class="rail-step">
+              <span class="rail-num">PASO 01</span>
               <h3>Inscripción y elección de modalidad</h3>
               <p>
                 Te registras en el formulario, validamos tu formación previa y eliges pago de
                 contado ($3.500.000 COP) o financiación con cuota inicial de $500.000 COP.
               </p>
             </article>
-            <article class="step-card">
-              <span class="step-number">PASO 2</span>
-              <h3>Profundización técnica y microcredenciales</h3>
+            <article class="rail-step">
+              <span class="rail-num">PASO 02</span>
+              <h3>Profundización y microcredenciales</h3>
               <p>
                 Cursas tu carrera técnica de profundización junto con competencias digitales,
                 inteligencia artificial aplicada y habilidades de empleabilidad.
               </p>
             </article>
-            <article class="step-card">
-              <span class="step-number">PASO 3</span>
+            <article class="rail-step">
+              <span class="rail-num">PASO 03</span>
               <h3>Conexión Global y ecosistema digital</h3>
               <p>
                 Participas en el Programa de Conexión Global Internacional y desarrollas proyectos
                 prácticos en ecommerce, dropshipping, redes sociales y emprendimiento.
               </p>
             </article>
-            <article class="step-card">
-              <span class="step-number">PASO 4</span>
+            <article class="rail-step highlight">
+              <span class="rail-num">PASO 04</span>
               <h3>Acompañamiento a vinculación empresarial</h3>
               <p>
                 Te acompañamos en tu postulación y conexión con empresas del oriente colombiano en
@@ -330,279 +336,201 @@
         </div>
       </section>
 
-      <!-- 5. BENEFICIOS EDUCATIVOS Y LABORALES -->
+      <!-- 5 & 6. BENEFICIOS EDUCATIVOS, LABORALES Y PROFUNDIZACIÓN TÉCNICA -->
       <section class="section section-light" id="beneficios">
         <div class="container">
-          <div class="section-head">
-            <span class="section-tag">PROPUESTA DE VALOR INTEGRAL</span>
-            <h2 class="section-title">Beneficios educativos y laborales</h2>
-            <p class="section-subtitle">
-              PAPAt combina respaldo académico, acompañamiento personalizado y orientación hacia el
-              tejido productivo del oriente colombiano.
-            </p>
-          </div>
+          <div class="benefits-split">
+            <div>
+              <div class="section-head mi-reveal">
+                <h2 class="section-title mi-h">
+                  Beneficios educativos y laborales con <em>respaldo</em>
+                </h2>
+                <p class="section-subtitle">
+                  Formación técnica de profundización, acompañamiento educativo continuo y
+                  orientación transparente hacia el tejido empresarial del oriente colombiano.
+                </p>
+              </div>
 
-          <div class="benefits-layout">
-            <div class="benefits-grid">
-              <article class="benefit-box">
-                <h3>Carrera técnica de profundización</h3>
-                <p>
-                  Fortalece tu hoja de vida con formación especializada que te diferencia frente a
-                  otros candidatos técnicos.
-                </p>
-              </article>
-              <article class="benefit-box">
-                <h3>Formación y acompañamiento educativo</h3>
-                <p>
-                  Seguimiento continuo de tutores y orientadores para que avances con disciplina y
-                  claridad en tus metas.
-                </p>
-              </article>
-              <article class="benefit-box">
-                <h3>Oportunidades de vinculación empresarial</h3>
-                <p>
-                  Buscamos acompañar al estudiante en su vinculación con empresas del oriente
-                  colombiano en un periodo estimado de 3 a 6 meses.
-                </p>
-              </article>
-              <article class="benefit-box">
-                <h3>Contrato de aprendizaje</h3>
-                <p>
-                  Preparación y gestión para aplicar a contrato de aprendizaje, sujeto al
-                  cumplimiento de los requisitos y procesos correspondientes de cada empresa.
-                </p>
-              </article>
-              <article class="benefit-box">
-                <h3>Microcredenciales y competencias digitales</h3>
-                <p>
-                  Certificaciones ágiles en habilidades modernas altamente valoradas por empresas y
-                  proyectos digitales.
-                </p>
-              </article>
-              <article class="benefit-box">
-                <h3>Financiación pensada para avanzar</h3>
-                <p>
-                  Inicia con $500.000 COP y paga el saldo de $3.300.000 COP bajo el esquema acordado
-                  al vincularte laboralmente.
-                </p>
-              </article>
+              <div class="benefits-bento" id="formacion-tecnica">
+                <article class="bento-item mi-spot mi-reveal">
+                  <h3>Carrera técnica de profundización</h3>
+                  <p>
+                    Eleva tu hoja de vida con formación especializada frente a candidatos técnicos
+                    sin actualización digital.
+                  </p>
+                </article>
+                <article class="bento-item mi-spot mi-reveal">
+                  <h3>Acompañamiento educativo</h3>
+                  <p>
+                    Seguimiento cercano para estudiantes y comunicación clara para padres de familia.
+                  </p>
+                </article>
+                <article class="bento-item mi-spot mi-reveal">
+                  <h3>Contrato de aprendizaje</h3>
+                  <p>
+                    Preparación y gestión de oportunidades según los requisitos y procesos de cada
+                    empresa.
+                  </p>
+                </article>
+                <article class="bento-item mi-spot mi-reveal">
+                  <h3>Microcredenciales digitales</h3>
+                  <p>
+                    Certificaciones prácticas en herramientas tecnológicas, productividad y gestión
+                    operativa.
+                  </p>
+                </article>
+              </div>
             </div>
 
-            <aside class="labor-projection-card">
-              <div class="projection-header">PROYECCIÓN LABORAL TRANSPARENTE</div>
-              <div class="projection-figure">$1.500.000 COP</div>
-              <div class="projection-sub">Ingreso promedio proyectado mensual*</div>
-              <ul class="projection-list">
+            <aside class="labor-projection-panel mi-reveal" aria-label="Proyección laboral transparente">
+              <div class="projection-kicker">OPORTUNIDAD LABORAL · ORIENTE COLOMBIANO</div>
+              <div class="projection-amount">$1.500.000 COP*</div>
+              <div class="projection-caption">Ingreso promedio proyectado mensual</div>
+
+              <ul class="projection-bullets">
                 <li>
-                  Orientado durante la experiencia de aprendizaje y procesos de vinculación en el
-                  <strong>oriente colombiano</strong>.
+                  Acompañamiento en vinculación con empresas del <strong>oriente colombiano</strong>{' '}
+                  en un periodo estimado de <strong>3 a 6 meses</strong>.
                 </li>
                 <li>
-                  Periodo estimado de acompañamiento a vinculación: <strong>3 a 6 meses</strong>.
+                  Proyección referencial durante la experiencia de aprendizaje, sujeta a empresa,
+                  modalidad contractual y condiciones aplicables.
                 </li>
                 <li>
-                  Modalidad de vinculación y remuneración sujetas a la empresa contratante, perfil y
-                  requisitos legales aplicables.
+                  En modalidad financiada, el saldo de <strong>$3.300.000 COP</strong> se paga
+                  conforme al esquema acordado al vincularte laboralmente.
                 </li>
               </ul>
-              <div class="transparency-notice">
-                <strong>Compromiso ético ASYS Poly:</strong> No garantizamos empleos ni ingresos
-                automáticos. La vinculación depende del desempeño del estudiante, cumplimiento de
-                requisitos y selección de las empresas aliadas.
+
+              <div class="transparency-box">
+                <strong>Transparencia ASYS Poly:</strong> No garantizamos empleos ni ingresos
+                automáticos. Cada vinculación depende del cumplimiento de requisitos y procesos de
+                selección empresarial.
               </div>
-              <a href="#registro" class="btn btn-gold btn-full">Solicitar orientación laboral →</a>
+
+              <a href="#registro" class="btn btn-gold btn-full">Solicitar inscripción →</a>
             </aside>
           </div>
         </div>
       </section>
 
-      <!-- 6. FORMACIÓN TÉCNICA Y PROFUNDIZACIÓN -->
-      <section class="section section-muted" id="formacion-tecnica">
+      <!-- 7 & 8. CONEXIÓN GLOBAL + INTELIGENCIA ARTIFICIAL Y EMPRENDIMIENTO DIGITAL -->
+      <section class="section section-dark-editorial" id="ia-digital">
         <div class="container">
-          <div class="tech-depth-grid">
-            <div>
-              <span class="section-tag">EXCELENCIA ACADÉMICA</span>
-              <h2 class="section-title">Formación técnica y profundización</h2>
-              <p class="section-subtitle">
-                Diseñada para actualizar tus conocimientos previos y convertirlos en competencias
-                aplicables desde el primer día en empresa o emprendimiento.
+          <div class="global-ai-banner mi-reveal" id="conexion-global">
+            <div class="global-ai-copy">
+              <span class="mi-rule light">Conexión Global e Innovación</span>
+              <h2 class="section-title white mi-h">
+                Conexión Global Internacional, <em>IA aplicada</em> y negocios digitales
+              </h2>
+              <p class="section-subtitle light">
+                Además de prepararte para vinculación empresarial, PAPAt integra el
+                <strong>Programa de Conexión Global Internacional</strong> y te entrena en las
+                habilidades digitales más demandadas para trabajar sin fronteras o emprender.
               </p>
-              <ul class="check-list">
-                <li>
-                  <strong>Actualización de tu base técnica:</strong> profundiza en herramientas
-                  actuales según tu trayectoria previa.
-                </li>
-                <li>
-                  <strong>Microcredenciales verificables:</strong> valida habilidades específicas en
-                  productividad digital, herramientas tecnológicas y gestión operativa.
-                </li>
-                <li>
-                  <strong>Aprestamiento para contrato de aprendizaje:</strong> preparación en
-                  entrevistas, hoja de vida, habilidades blandas y cumplimiento de requisitos.
-                </li>
-                <li>
-                  <strong>Acompañamiento para padres y estudiantes:</strong> comunicación clara del
-                  avance formativo y la ruta de pago.
-                </li>
-              </ul>
             </div>
-
-            <div class="depth-panel">
-              <div class="depth-badge">MICROCREDENCIALES + COMPETENCIAS DIGITALES</div>
-              <h3>¿Qué obtienes al completar tu profundización?</h3>
-              <div class="depth-cards">
-                <div class="depth-mini">
-                  <strong>Perfil Técnico Superior</strong>
-                  <span>Diferenciación real frente a egresados sin actualización digital.</span>
-                </div>
-                <div class="depth-mini">
-                  <strong>Portafolio Práctico</strong>
-                  <span>Evidencias aplicadas en IA, herramientas digitales y comercio electrónico.</span>
-                </div>
-                <div class="depth-mini">
-                  <strong>Preparación Corporativa</strong>
-                  <span>Acompañamiento para procesos de selección y contrato de aprendizaje.</span>
-                </div>
-              </div>
+            <div class="global-ai-media">
+              <img
+                src="/assets/ecosistema-digital.jpg"
+                alt="Entorno de trabajo tecnológico para inteligencia artificial y comercio digital"
+                width="1280"
+                height="720"
+              />
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 7. CONEXIÓN GLOBAL INTERNACIONAL -->
-      <section class="section section-global" id="conexion-global">
-        <div class="container global-grid">
-          <div class="global-visual">
-            <div class="global-orb">
-              <div class="orb-ring"></div>
-              <div class="orb-core">
-                <span>CONEXIÓN</span>
-                <strong>GLOBAL</strong>
-                <small>INTERNACIONAL</small>
-              </div>
-            </div>
-          </div>
-          <div class="global-content">
-            <span class="section-tag gold-tag">PROYECCIÓN SIN FRONTERAS</span>
-            <h2 class="section-title white">Programa de Conexión Global Internacional</h2>
-            <p class="section-subtitle light">
-              El talento del oriente colombiano merece oportunidades globales. PAPAt integra el
-              <strong>Programa de Conexión Global Internacional</strong> para ampliar la visión
-              profesional del estudiante, acercarlo a estándares digitales internacionales y abrir
-              puertas en modelos de trabajo y comercio sin barreras geográficas.
-            </p>
-            <div class="global-highlights">
-              <div>
-                <strong>Mentalidad Global</strong>
-                <span>Tendencias internacionales de trabajo remoto, tecnología y mercado digital.</span>
-              </div>
-              <div>
-                <strong>Competitividad Digital</strong>
-                <span>Herramientas y metodologías conectadas con el ecosistema global actual.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. INTELIGENCIA ARTIFICIAL Y EMPRENDIMIENTO DIGITAL -->
-      <section class="section section-light" id="ia-digital">
-        <div class="container">
-          <div class="section-head center">
-            <span class="section-tag">TECNOLOGÍA APLICADA Y NEGOCIOS</span>
-            <h2 class="section-title">Inteligencia artificial y emprendimiento digital</h2>
-            <p class="section-subtitle">
-              Además de fortalecer tu perfil para vinculación empresarial, PAPAt te entrena en las 5
-              habilidades digitales más demandadas para generar valor y emprender.
-            </p>
-          </div>
-
-          <div class="digital-grid">
-            <article class="digital-card featured">
+          <div class="mi-bento digital-bento">
+            <article class="mi-card wide mi-spot mi-reveal">
               <span class="digital-tag">NÚCLEO TECNOLÓGICO</span>
               <h3>Inteligencia Artificial Aplicada</h3>
               <p>
-                Aprende a usar herramientas de IA para automatizar tareas, analizar información,
-                potenciar tu productividad laboral y crear soluciones comerciales.
+                Automatiza tareas, analiza información, potencia tu productividad laboral y diseña
+                soluciones comerciales con herramientas actuales de IA.
               </p>
             </article>
-            <article class="digital-card">
-              <span class="digital-tag">COMERCIO SIN INVENTARIO</span>
-              <h3>Dropshipping</h3>
+            <article class="mi-card wide mi-spot mi-reveal">
+              <span class="digital-tag">PROYECCIÓN INTERNACIONAL</span>
+              <h3>Programa de Conexión Global</h3>
               <p>
-                Comprende la operación de tiendas en línea con proveedores digitales, selección de
-                productos y flujo de pedidos.
+                Amplía tu visión profesional con estándares digitales internacionales para modelos de
+                trabajo remoto y comercio sin barreras geográficas.
               </p>
             </article>
-            <article class="digital-card">
-              <span class="digital-tag">VENTAS ONLINE</span>
+            <article class="mi-card mi-spot mi-reveal">
+              <span class="digital-tag">COMERCIO ONLINE</span>
               <h3>Ecommerce</h3>
-              <p>
-                Estructura canales de comercio electrónico, vitrinas digitales, experiencia de compra
-                y métricas clave de conversión.
-              </p>
+              <p>Estructura vitrinas digitales, experiencia de compra y conversión comercial.</p>
             </article>
-            <article class="digital-card">
+            <article class="mi-card mi-spot mi-reveal">
+              <span class="digital-tag">SIN INVENTARIO</span>
+              <h3>Dropshipping</h3>
+              <p>Operación de tiendas en línea con proveedores digitales y gestión de pedidos.</p>
+            </article>
+            <article class="mi-card mi-spot mi-reveal">
               <span class="digital-tag">TRÁFICO Y MARCA</span>
-              <h3>Redes Sociales</h3>
-              <p>
-                Estrategia de contenido, crecimiento orgánico, comunicación comercial y gestión de
-                comunidades digitales.
-              </p>
+              <h3>Redes Sociales y Emprendimiento</h3>
+              <p>Estrategia de contenido, crecimiento orgánico y modelos de negocio digitales.</p>
             </article>
-            <article class="digital-card">
-              <span class="digital-tag">AUTONOMÍA ECONÓMICA</span>
-              <h3>Emprendimiento Digital</h3>
-              <p>
-                Convierte tus conocimientos técnicos y digitales en modelos de negocio sostenibles o
-                servicios profesionales independientes.
-              </p>
-            </article>
-          </div>
-
-          <div class="section-cta-center">
-            <a href="#registro" class="btn btn-gold">
-              Quiero aprender IA y emprendimiento digital →
-            </a>
           </div>
         </div>
       </section>
 
-      <!-- 9. PRECIOS Y FINANCIACIÓN -->
-      <section class="section section-muted" id="precios">
+      <!-- 9. PRECIOS Y FINANCIACIÓN (EL PICO COMERCIAL) -->
+      <section class="section section-stone" id="precios">
         <div class="container">
-          <div class="section-head center">
-            <span class="section-tag">INVERSIÓN Y FACILIDADES DE PAGO</span>
-            <h2 class="section-title">Precios y financiación del programa PAPAt</h2>
+          <div class="section-head center mi-reveal">
+            <h2 class="section-title mi-h">Inversión y financiación del programa PAPAt</h2>
             <p class="section-subtitle">
-              Elige el esquema que mejor se adapte a tu situación actual o a la de tu familia.
+              Compara las dos alternativas oficiales y selecciona la que mejor se adapte a tu
+              situación actual o la de tu familia.
             </p>
           </div>
 
-          <div class="promo-alert-box">
+          <div class="promo-alert-box mi-reveal">
             <strong>Promoción anunciada hasta el 20 de diciembre:</strong>
             <span>
-              Consulta condiciones vigentes de esta campaña. Nota administrativa: debe confirmarse
-              la vigencia de la campaña antes de publicarla en pautas masivas.
+              Consulta las condiciones vigentes de esta campaña. Debe confirmarse la vigencia de la
+              campaña antes de publicarla en pautas masivas o formalizar matrícula.
             </span>
           </div>
 
-          <div class="pricing-grid">
+          <!-- Interactive Mode Switcher -->
+          <div class="plan-switcher mi-reveal" role="tablist" aria-label="Comparador rápido de modalidad">
+            <button
+              type="button"
+              class="switcher-btn is-active"
+              data-switch-plan="financiado"
+              role="tab"
+              aria-selected="true"
+            >
+              Financiado · Cuota inicial $500.000 COP
+            </button>
+            <button
+              type="button"
+              class="switcher-btn"
+              data-switch-plan="contado"
+              role="tab"
+              aria-selected="false"
+            >
+              Pago de Contado · $3.500.000 COP
+            </button>
+          </div>
+
+          <div class="mi-plans papat-plans">
             <!-- Pago de Contado -->
-            <article class="price-card">
+            <article class="mi-plan price-card" data-plan-card="contado">
               <div class="price-header">
                 <span class="plan-badge">PAGO ÚNICO</span>
                 <h3>Pago de Contado</h3>
-                <p>Ideal si deseas cancelar el valor total desde el inicio con ahorro directo.</p>
+                <p>Cancela el valor total desde el inicio con ahorro directo frente al financiado.</p>
               </div>
               <div class="price-amount">
                 <span class="currency">$</span>3.500.000 <span class="cop">COP</span>
               </div>
-              <div class="price-highlight-note">Ahorras $300.000 COP frente al plan financiado</div>
+              <div class="price-highlight-note">Ahorras $300.000 COP frente al valor financiado</div>
               <ul class="price-features">
-                <li>Acceso completo a la carrera técnica de profundización</li>
-                <li>Microcredenciales y competencias digitales</li>
-                <li>Módulos de IA aplicada, Dropshipping, Ecommerce y Redes Sociales</li>
+                <li>Carrera técnica de profundización y microcredenciales</li>
+                <li>IA aplicada, Dropshipping, Ecommerce, Redes y Emprendimiento</li>
                 <li>Programa de Conexión Global Internacional</li>
                 <li>Acompañamiento educativo y ruta de vinculación empresarial</li>
               </ul>
@@ -611,19 +539,19 @@
                 class="btn btn-dark btn-full select-plan-btn"
                 data-plan="Pago de contado ($3.500.000 COP)"
               >
-                Elegir Pago de Contado
+                Solicitar inscripción (Contado)
               </button>
             </article>
 
             <!-- Programa Financiado -->
-            <article class="price-card featured">
-              <div class="popular-ribbon">MÁS ELEGIDO · CUOTA INICIAL ACCESIBLE</div>
+            <article class="mi-plan hot price-card featured" data-plan-card="financiado">
+              <span class="mi-badge">MÁS ELEGIDO · CUOTA INICIAL ACCESIBLE</span>
               <div class="price-header">
                 <span class="plan-badge gold">FINANCIACIÓN DIRECTA</span>
                 <h3>Programa PAPAt Financiado</h3>
                 <p>
-                  Comienza hoy sin asumir el valor total de entrada y paga el saldo cuando te
-                  vincules laboralmente.
+                  Inicia hoy sin asumir el valor total de entrada y paga el saldo al vincularte
+                  laboralmente.
                 </p>
               </div>
 
@@ -653,18 +581,12 @@
                 laboralmente.
               </p>
 
-              <ul class="price-features">
-                <li>Todo el contenido académico, técnico, digital y Conexión Global</li>
-                <li>Acompañamiento para vinculación en empresas del oriente colombiano</li>
-                <li>Seguimiento para estudiantes y tranquilidad para padres de familia</li>
-              </ul>
-
               <button
                 type="button"
-                class="btn btn-gold btn-full select-plan-btn"
+                class="btn btn-gold btn-full select-plan-btn cta-magnet"
                 data-plan="Programa financiado (Cuota inicial $500.000 COP)"
               >
-                Inscribirme con Cuota Inicial de $500.000
+                Solicitar inscripción ($500.000 inicial)
               </button>
             </article>
           </div>
@@ -674,16 +596,15 @@
       <!-- 10. PREGUNTAS FRECUENTES -->
       <section class="section section-light" id="faq">
         <div class="container faq-container">
-          <div class="section-head center">
-            <span class="section-tag">CLARIDAD PARA ESTUDIANTES Y PADRES DE FAMILIA</span>
-            <h2 class="section-title">Preguntas frecuentes</h2>
+          <div class="section-head center mi-reveal">
+            <h2 class="section-title mi-h">Preguntas frecuentes</h2>
             <p class="section-subtitle">
-              Resolvemos las dudas más comunes sobre requisitos, financiación y oportunidades
-              laborales de PAPAt.
+              Respuestas claras para estudiantes, padres de familia y acudientes sobre requisitos,
+              financiación y vinculación empresarial.
             </p>
           </div>
 
-          <div class="faq-list" id="faqList">
+          <div class="faq-list mi-reveal" id="faqList">
             <article class="faq-item">
               <button type="button" class="faq-question" aria-expanded="false">
                 <span>¿Quiénes pueden ingresar al programa PAPAt?</span>
@@ -774,40 +695,41 @@
         </div>
       </section>
 
-      <!-- 11. FORMULARIO DE INSCRIPCIÓN -->
+      <!-- 11. CIERRE DE CONVERSIÓN: FORMULARIO DE INSCRIPCIÓN -->
       <section class="section section-register" id="registro">
         <div class="container register-grid">
-          <div class="register-info">
-            <span class="section-tag gold-tag">ADMISIÓN Y ASESORÍA PERSONALIZADA</span>
-            <h2 class="section-title white">Inscríbete ahora en PAPAt</h2>
+          <div class="register-info mi-reveal">
+            <span class="mi-rule light">Admisión y asesoría personalizada</span>
+            <h2 class="section-title white mi-h">Solicita tu inscripción en PAPAt</h2>
             <p class="section-subtitle light">
-              Completa tus datos reales para que un asesor del Politécnico ASYS Poly evalúe tu
-              perfil técnico y te oriente sobre la modalidad de contado o financiada.
+              Registra tus datos para que un asesor del Politécnico ASYS Poly evalúe tu perfil
+              técnico y te oriente sobre el pago de contado o financiado con cuota inicial de
+              $500.000 COP.
             </p>
 
             <div class="register-benefits-box">
-              <h3>¿Qué pasa después de enviar tu registro?</h3>
+              <h3>¿Qué sucede al enviar tu registro?</h3>
               <ul>
-                <li>Tu solicitud queda registrada de forma segura en nuestro sistema de admisiones.</li>
-                <li>Revisamos tu formación previa y si ya realizaste práctica empresarial.</li>
-                <li>Te contactamos por WhatsApp o llamada para resolver dudas contigo o tus padres.</li>
+                <li>Tu solicitud se registra al instante en el sistema de admisiones ASYS Poly.</li>
+                <li>Validamos tu formación previa y estado de práctica empresarial.</li>
+                <li>Te contactamos por WhatsApp o llamada contigo o con tus padres/acudiente.</li>
               </ul>
             </div>
 
             <div class="register-wa-alt">
-              <span>¿Prefieres atención directa inmediata?</span>
+              <span>¿Prefieres hablar ahora mismo con un asesor?</span>
               <a
                 href="https://wa.me/573332774949?text=Hola%2C%20estoy%20interesado%2Fa%20en%20el%20programa%20PAPAt%20del%20Polit%C3%A9cnico%20ASYS%20Poly.%20Quiero%20conocer%20los%20requisitos%2C%20la%20financiaci%C3%B3n%20y%20el%20proceso%20de%20inscripci%C3%B3n."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-outline-light"
               >
-                Escribir al +57 333 277 4949
+                Hablar por WhatsApp (+57 333 277 4949)
               </a>
             </div>
           </div>
 
-          <div class="register-form-card">
+          <div class="register-form-card mi-reveal">
             <form id="papatForm" novalidate>
               <div class="form-header">
                 <h3>Formulario de Registro PAPAt</h3>
@@ -1010,7 +932,7 @@
               <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
 
               <button type="submit" class="btn btn-gold btn-lg btn-full" id="submitBtn">
-                <span class="btn-label">Enviar inscripción a PAPAt</span>
+                <span class="btn-label">Solicitar inscripción</span>
                 <span class="btn-spinner" aria-hidden="true"></span>
               </button>
             </form>
@@ -1034,7 +956,7 @@
                   rel="noopener noreferrer"
                   class="btn btn-gold"
                 >
-                  Continuar por WhatsApp con un asesor
+                  Hablar por WhatsApp con un asesor
                 </a>
                 <button type="button" class="btn btn-outline-dark" id="newRegisterBtn">
                   Registrar otro interesado
@@ -1047,12 +969,11 @@
 
       <!-- 12. CONTACTO POR WHATSAPP -->
       <section class="section section-wa" id="whatsapp">
-        <div class="container wa-banner">
+        <div class="container wa-banner mi-reveal">
           <div class="wa-banner-content">
-            <span class="section-tag">ATENCIÓN COMERCIAL DIRECTA</span>
-            <h2>¿Quieres hablar ahora mismo con nuestro equipo comercial?</h2>
+            <h2>¿Quieres resolver dudas ahora mismo por WhatsApp?</h2>
             <p>
-              Escríbenos por WhatsApp al <strong>+57 333 277 4949</strong> y recibe asesoría sobre
+              Escríbenos al <strong>+57 333 277 4949</strong> para recibir asesoría sobre
               requisitos, esquema de financiación con cuota inicial de $500.000 COP y fechas de
               inicio.
             </p>
@@ -1064,7 +985,7 @@
               rel="noopener noreferrer"
               class="btn btn-wa-solid btn-lg"
             >
-              Chatear por WhatsApp (+57 333 277 4949)
+              Hablar por WhatsApp (+57 333 277 4949)
             </a>
           </div>
         </div>
@@ -1081,8 +1002,8 @@
                 src="/assets/logo-asys-poly.svg"
                 alt="Politécnico ASYS Poly"
                 class="brand-logo"
-                width="56"
-                height="56"
+                width="54"
+                height="54"
               />
             </div>
             <div>
@@ -1153,7 +1074,14 @@
     </a>
 
     <!-- Privacy Policy Modal -->
-    <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+    <div
+      class="modal-backdrop"
+      id="privacyModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacyTitle"
+      hidden
+    >
       <div class="modal-card">
         <div class="modal-head">
           <h3 id="privacyTitle">Política de Privacidad y Tratamiento de Datos Personales</h3>
@@ -1186,6 +1114,8 @@
       </div>
     </div>
 
+    <script src="/vendor/microinteractions.js" defer></script>
+    <script src="/vendor/cinematic-effects.js" defer></script>
     <script src="/app.js" defer></script>
   </body>
 </html>
