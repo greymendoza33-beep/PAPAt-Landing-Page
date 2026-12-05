@@ -62,6 +62,7 @@ export function generateLeadId() {
 
 export function createComposioSheetsService(config, { fetchImpl = fetch } = {}) {
   let verifiedSheetKey = null;
+  let resolvedUserId = config.composioUserId || null;
 
   function assertConfigured() {
     const missing = [];
@@ -81,10 +82,64 @@ export function createComposioSheetsService(config, { fetchImpl = fetch } = {}) 
     }
   }
 
-  async function executeTool(toolSlug, args) {
+  async function resolveUserId() {
+    if (resolvedUserId) return resolvedUserId;
+
+    const singleUrl = `${config.composioApiBaseUrl}/connected_accounts/${encodeURIComponent(config.composioConnectedAccountId)}`;
+    try {
+      const res = await fetchImpl(singleUrl, {
+        method: 'GET',
+        headers: { 'x-api-key': config.composioApiKey },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (res.ok) {
+        const data = await res.json().catch(() => null);
+        const uid = data?.user_id || data?.entity_id || null;
+        if (uid) {
+          resolvedUserId = uid;
+          return resolvedUserId;
+        }
+      }
+    } catch {
+      // Fallback to listing connected accounts below
+    }
+
+    const listUrl = `${config.composioApiBaseUrl}/connected_accounts`;
+    const listRes = await fetchImpl(listUrl, {
+      method: 'GET',
+      headers: { 'x-api-key': config.composioApiKey },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (listRes.ok) {
+      const listData = await listRes.json().catch(() => null);
+      const items = Array.isArray(listData?.items)
+        ? listData.items
+        : Array.isArray(listData)
+          ? listData
+          : [];
+      const match = items.find((item) => item?.id === config.composioConnectedAccountId);
+      const uid = match?.user_id || match?.entity_id || null;
+      if (uid) {
+        resolvedUserId = uid;
+        return resolvedUserId;
+      }
+    }
+
+    return null;
+  }
+
+  async function executeTool(toolSlug, args, { allowUserIdRetry = true } = {}) {
     assertConfigured();
 
     const url = `${config.composioApiBaseUrl}/tools/execute/${encodeURIComponent(toolSlug)}`;
+    const bodyObj = {
+      connected_account_id: config.composioConnectedAccountId,
+      arguments: args,
+    };
+    if (resolvedUserId) {
+      bodyObj.user_id = resolvedUserId;
+    }
+
     let response;
     try {
       response = await fetchImpl(url, {
@@ -93,10 +148,7 @@ export function createComposioSheetsService(config, { fetchImpl = fetch } = {}) 
           'Content-Type': 'application/json',
           'x-api-key': config.composioApiKey,
         },
-        body: JSON.stringify({
-          connected_account_id: config.composioConnectedAccountId,
-          arguments: args,
-        }),
+        body: JSON.stringify(bodyObj),
         signal: AbortSignal.timeout(15000),
       });
     } catch (err) {
@@ -115,6 +167,20 @@ export function createComposioSheetsService(config, { fetchImpl = fetch } = {}) 
       payload = await response.json();
     } catch {
       payload = null;
+    }
+
+    if (
+      !response.ok &&
+      allowUserIdRetry &&
+      !resolvedUserId &&
+      response.status === 400 &&
+      (payload?.error?.code === 1811 ||
+        payload?.error?.slug === 'ActionExecute_ConnectedAccountEntityIdRequired')
+    ) {
+      const uid = await resolveUserId();
+      if (uid) {
+        return executeTool(toolSlug, args, { allowUserIdRetry: false });
+      }
     }
 
     if (!response.ok) {
