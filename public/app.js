@@ -33,8 +33,63 @@
     });
   });
 
-  // Plan pre-selection buttons
+  // Scroll Progress Bar
+  const scrollProgress = document.getElementById('scrollProgress');
+  if (scrollProgress) {
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      scrollProgress.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // Interactive Pricing Mode Switcher
+  const switcherBtns = document.querySelectorAll('.switcher-btn');
+  const planCards = document.querySelectorAll('[data-plan-card]');
   const modalidadSelect = document.getElementById('modalidadInteres');
+
+  switcherBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-switch-plan');
+      switcherBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      planCards.forEach((card) => {
+        card.classList.toggle('is-highlighted', card.getAttribute('data-plan-card') === target);
+      });
+      if (modalidadSelect) {
+        modalidadSelect.value =
+          target === 'contado'
+            ? 'Pago de contado ($3.500.000 COP)'
+            : 'Programa financiado (Cuota inicial $500.000 COP)';
+        clearFieldError('modalidadInteres');
+      }
+    });
+  });
+
+  // Subtle Pointer Magnet on primary CTAs (desktop fine pointer + no reduced motion)
+  if (
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    document.querySelectorAll('.cta-magnet').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // Plan pre-selection buttons
   document.querySelectorAll('.select-plan-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const plan = btn.getAttribute('data-plan');
